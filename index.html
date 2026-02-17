@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>All The Best</title>
+
 <style>
 body {
     margin: 0;
@@ -16,18 +17,19 @@ body {
     height: 100vh;
     overflow: hidden;
 }
+
 .card {
     text-align: center;
     padding: 40px;
-    width: 85%;
+    width: 90%;
     max-width: 600px;
-    animation: fadeIn 2s ease-in-out;
+    animation: fadeIn 1.5s ease-in-out;
 }
 
 h1 {
     color: #6CA6A8;
     font-size: 42px;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
 
 p {
@@ -35,14 +37,19 @@ p {
     font-size: 18px;
     line-height: 1.6;
 }
+.centerGif {
+    width: 200px;
+    margin: 25px auto;
+    display: block;
+}
 
 button {
-    margin-top: 25px;
-    padding: 12px 24px;
+    margin-top: 20px;
+    padding: 12px 26px;
     background: #6CA6A8;
     border: none;
     color: white;
-    border-radius: 25px;
+    border-radius: 30px;
     cursor: pointer;
     font-size: 16px;
     transition: 0.3s;
@@ -59,9 +66,10 @@ button:hover {
     opacity: 0;
     transition: opacity 1s ease-in-out;
 }
+
 .star {
     position: absolute;
-    font-size: 20px;
+    font-size: 22px;
     animation: explode 1.2s ease-out forwards;
 }
 
@@ -75,6 +83,7 @@ button:hover {
         opacity: 0;
     }
 }
+
 @keyframes fadeIn {
     from { opacity: 0; }
     to { opacity: 1; }
@@ -85,6 +94,7 @@ button:hover {
 <body>
 
 <div class="card">
+
     <h1 id="mainHeading">All the Best ✨</h1>
 
     <p>
@@ -92,6 +102,9 @@ button:hover {
         Stay calm, trust your hard work and give your best.  
         You've got this 💛
     </p>
+    <img src="https://media.tenor.com/OzN-0kxqXAgAAAAi/cat.gif"
+         class="centerGif"
+         alt="Dancing Cat">
 
     <button onclick="showSurprise()">Click for a Surprise ⭐</button>
 
@@ -99,9 +112,11 @@ button:hover {
         You are stronger than you think.  
         Go shine and make us proud! 🌟
     </div>
+
 </div>
 
 <script>
+
 const params = new URLSearchParams(window.location.search);
 const name = params.get("name");
 
@@ -112,9 +127,12 @@ if (name) {
     document.getElementById("mainHeading").innerHTML =
         "All the Best Future Topper ✨";
 }
+
 function showSurprise() {
+
     const message = document.getElementById("surpriseMessage");
     message.style.opacity = "1";
+
     for (let i = 0; i < 35; i++) {
         const star = document.createElement("div");
         star.classList.add("star");
@@ -136,8 +154,8 @@ function showSurprise() {
         }, 1200);
     }
 }
+
 </script>
 
 </body>
 </html>
-
