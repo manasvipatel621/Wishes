@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All The Best</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: #F3F0E9;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Card */
+.card {
+    text-align: center;
+    padding: 40px;
+    width: 85%;
+    max-width: 600px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+h1 {
+    color: #6CA6A8;
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #5E7F7F;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* Button */
+button {
+    margin-top: 25px;
+    padding: 12px 24px;
+    background: #6CA6A8;
+    border: none;
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #558B8C;
+}
+
+/* Hidden Message */
+#surpriseMessage {
+    margin-top: 25px;
+    font-size: 20px;
+    color: #6CA6A8;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+/* Stars */
+.star {
+    position: absolute;
+    font-size: 20px;
+    animation: explode 1.2s ease-out forwards;
+}
+
+@keyframes explode {
+    from {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: translate(var(--x), var(--y)) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* Page Fade In */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1 id="mainHeading">All the Best ✨</h1>
+
+    <p>
+        Wishing you all the very best for your board exams!!  
+        Stay calm, trust your hard work and give your best.  
+        You've got this 💛
+    </p>
+
+    <button onclick="showSurprise()">Click for a Surprise ⭐</button>
+
+    <div id="surpriseMessage">
+        You are stronger than you think.  
+        Go shine and make us proud! 🌟
+    </div>
+</div>
+
+<script>
+/* Personal Name from URL */
+const params = new URLSearchParams(window.location.search);
+const name = params.get("name");
+
+if (name) {
+    document.getElementById("mainHeading").innerHTML =
+        "All the Best " + name + " ✨";
+} else {
+    document.getElementById("mainHeading").innerHTML =
+        "All the Best Future Topper ✨";
+}
+
+/* Star Explosion + Message */
+function showSurprise() {
+
+    // Show message smoothly
+    const message = document.getElementById("surpriseMessage");
+    message.style.opacity = "1";
+
+    // Create star burst
+    for (let i = 0; i < 35; i++) {
+        const star = document.createElement("div");
+        star.classList.add("star");
+        star.innerHTML = "⭐";
+
+        star.style.left = "50%";
+        star.style.top = "50%";
+
+        const x = (Math.random() - 0.5) * 500 + "px";
+        const y = (Math.random() - 0.5) * 500 + "px";
+
+        star.style.setProperty('--x', x);
+        star.style.setProperty('--y', y);
+
+        document.body.appendChild(star);
+
+        setTimeout(() => {
+            star.remove();
+        }, 1200);
+    }
+}
+</script>
+
+</body>
+</html>
+
